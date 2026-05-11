@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishakha Singh — Senior Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface-2: #1a2235;
+    --border: rgba(255,255,255,0.07);
+    --border-glow: rgba(56, 189, 248, 0.25);
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-warm: #fb923c;
+    --green: #34d399;
+    --name-grad: linear-gradient(135deg, #e2e8f0 0%, #38bdf8 50%, #818cf8 100%);
+    --card-grad: linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(129,140,248,0.05) 100%);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 40px 60px;
+    position: relative;
+  }
+
+  /* Subtle grid background */
+  .page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  .header {
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+    animation: fadeSlideDown 0.6s ease both;
+  }
+
+  .name {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    background: var(--name-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+
+  .headline {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  .headline span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  .contact-item .icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: rgba(56,189,248,0.1);
+    color: var(--accent);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .contact-item a { color: var(--accent); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* ── BADGES ROW ── */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border: 1px solid;
+  }
+
+  .badge-blue { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.3); color: #7dd3fc; }
+  .badge-purple { background: rgba(129,140,248,0.08); border-color: rgba(129,140,248,0.3); color: #a5b4fc; }
+  .badge-green { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.3); color: #6ee7b7; }
+  .badge-orange { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.3); color: #fdba74; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-label .line {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+  }
+
+  .section-label h2 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-card {
+    background: var(--card-grad);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 20px 24px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+
+  .summary-card strong { color: var(--text); font-weight: 600; }
+
+  /* ── EXPERIENCE ── */
+  .job {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 24px;
+  }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: -16px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    opacity: 0.3;
+  }
+
+  .job:last-child::before { display: none; }
+
+  .job-dot {
+    position: absolute;
+    left: -5px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px rgba(56,189,248,0.3);
+  }
+
+  .job-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .job-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .job-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .company-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: rgba(56,189,248,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.2);
+  }
+
+  .location-badge {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .date-badge {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    margin-left: auto;
+  }
+
+  .bullets { list-style: none; }
+
+  .bullets li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: #b0bec5;
+    line-height: 1.6;
+  }
+
+  .bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  .bullets li strong { color: var(--text); font-weight: 600; }
+
+  /* ── METRICS STRIP ── */
+  .metrics {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .metric-card {
+    flex: 1;
+    min-width: 140px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .metric-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+
+  .metric-num {
+    font-size: 28px;
+    font-weight: 800;
+    background: var(--name-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .skill-row:hover { border-color: var(--border-glow); }
+
+  .skill-category {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 8px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    padding: 2px 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 5px;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .skill-tag:hover {
+    background: rgba(56,189,248,0.08);
+    border-color: rgba(56,189,248,0.2);
+    color: #7dd3fc;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--card-grad);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+
+  .project-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .project-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .stack-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    background: rgba(129,140,248,0.08);
+    border: 1px solid rgba(129,140,248,0.2);
+    color: #c7d2fe;
+  }
+
+  /* ── EDUCATION + CERTS ── */
+  .edu-card, .cert-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover, .cert-row:hover { border-color: var(--border-glow); }
+
+  .edu-degree {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .edu-school {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .edu-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .edu-year {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .gpa-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: var(--green);
+  }
+
+  /* ── AWARDS ── */
+  .awards-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .award-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .award-card:hover { border-color: rgba(251,146,60,0.3); }
+
+  .award-icon { font-size: 20px; margin-bottom: 6px; }
+
+  .award-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .award-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ── CERT CARD ── */
+  .cert-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    transition: border-color 0.2s;
+  }
+
+  .cert-card:hover { border-color: rgba(56,189,248,0.3); }
+
+  .cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BOTTOM CARDS ── */
+  .bottom-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .bottom-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+
+  .bottom-card-header {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 10px;
+  }
+
+  .bottom-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .bottom-card-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .bottom-card-date {
+    font-size: 11.5px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-dim);
+  }
+
+  .cert-id-chip {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    color: #7dd3fc;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white !important; color: #1a1a2e !important; }
+    .page::before { display: none; }
+    * { animation: none !important; }
+    .metric-card, .skill-row, .project-card, .edu-card, .cert-card,
+    .award-card { border-color: #e0e0e0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="content">
+
+<!-- HEADER -->
+<header class="header">
+  <h1 class="name">Vishakha Singh</h1>
+  <p class="headline">
+    <span>Senior Software Engineer</span> &nbsp;·&nbsp; Full-Stack &nbsp;·&nbsp; Applied ML Systems &nbsp;·&nbsp; Cloud-Native
+  </p>
+  <div class="contact-row">
+    <span class="contact-item">
+      <span class="icon">📍</span> Hyderabad, India
+    </span>
+    <span class="contact-item">
+      <span class="icon">📞</span> +91-8639956839
+    </span>
+    <span class="contact-item">
+      <span class="icon">✉</span> vishakhasingh427@gmail.com
+    </span>
+    <span class="contact-item">
+      <span class="icon">🔗</span>
+      <a href="https://linkedin.com/in/vishakha-singh-b43399195/" target="_blank">linkedin.com/in/vishakha-singh-b43399195</a>
+    </span>
+  </div>
+  <div class="badges" style="margin-top:18px;">
+    <span class="badge badge-blue">☁ Google Cloud Architect</span>
+    <span class="badge badge-purple">⚙ Spring Boot · Microservices</span>
+    <span class="badge badge-green">🤖 ML Inference Integration</span>
+    <span class="badge badge-orange">🏆 HSBC Hackathon Winner 2025</span>
+  </div>
+</header>
+
+<!-- IMPACT METRICS -->
+<div class="metrics">
+  <div class="metric-card">
+    <div class="metric-num">99.9%</div>
+    <div class="metric-label">System Uptime</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-num">40%</div>
+    <div class="metric-label">Deployment Efficiency ↑</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-num">70%</div>
+    <div class="metric-label">Manual Ops Reduced</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-num">85%+</div>
+    <div class="metric-label">Test Coverage</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-num">80%</div>
+    <div class="metric-label">Config Errors Eliminated</div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-label">
+    <h2>Professional Summary</h2>
+    <div class="line"></div>
+  </div>
+  <div class="summary-card">
+    Senior Software Engineer with <strong>2+ years</strong> architecting cloud-native, event-driven distributed systems at <strong>HSBC</strong>. Deep expertise in <strong>Java/Spring Boot microservices</strong>, Google Pub/Sub streaming architectures, React micro-frontends, and ML inference integration on GCP. Delivered measurable outcomes across reliability, deployment efficiency, and operational automation. <strong>Google Professional Cloud Architect certified</strong>. Recognized with the HSBC Pat on the Back Award and HSBC Data Driven Hackathon Winner 2025 for building ML-based recommendation and automation solutions.
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section">
+  <div class="section-label">
+    <h2>Professional Experience</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="job">
+    <div class="job-dot"></div>
+    <div class="job-header">
+      <span class="job-title">Senior Software Engineer</span>
+    </div>
+    <div class="job-meta">
+      <span class="company-badge">HSBC</span>
+      <span class="location-badge">Hyderabad, India</span>
+      <span class="date-badge">Oct 2025 – Present</span>
+    </div>
+    <ul class="bullets">
+      <li>Architected and deployed scalable <strong>Spring Boot microservices</strong> on GCP (GKE, App Engine), reducing release cycle time by <strong>20%</strong> and improving system scalability for high-load banking workloads.</li>
+      <li>Designed <strong>Google Pub/Sub</strong> event-driven workflows with retry logic and Dead Letter Queue (DLQ), achieving <strong>99.9% uptime</strong> and zero message loss across distributed services.</li>
+      <li>Containerized 10+ services with <strong>Docker</strong> and orchestrated deployments on GKE, improving deployment efficiency by <strong>40%</strong> and enabling seamless horizontal scaling.</li>
+      <li>Integrated <strong>ML inference APIs (CNN, GRU)</strong> into backend services, automating decision pipelines and reducing manual operational effort by <strong>35%</strong>.</li>
+      <li>Implemented <strong>HashiCorp Vault</strong> for centralized secret management and dynamic credential rotation, reducing configuration errors by <strong>80%</strong>.</li>
+      <li>Led architecture and design reviews; mentored engineers on microservices best practices, event-driven design, and GCP cloud-native patterns.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-dot"></div>
+    <div class="job-header">
+      <span class="job-title">Software Engineer</span>
+    </div>
+    <div class="job-meta">
+      <span class="company-badge">HSBC</span>
+      <span class="location-badge">Hyderabad, India</span>
+      <span class="date-badge">Feb 2024 – Oct 2025</span>
+    </div>
+    <ul class="bullets">
+      <li>Built and maintained <strong>RESTful APIs</strong> using Java and Spring Boot, handling high-throughput financial transaction processing with strict SLA compliance.</li>
+      <li>Developed <strong>React micro-frontend</strong> components in a federated module architecture, reducing cross-team integration effort by <strong>30%</strong>.</li>
+      <li>Optimized complex <strong>PostgreSQL and MySQL queries</strong> (indexing, query plans, connection pooling), improving API response times by <strong>25%</strong> under peak load.</li>
+      <li>Achieved <strong>85%+ test coverage</strong> with JUnit 5 and Mockito across unit and integration suites, reducing production defects by <strong>40%</strong>.</li>
+      <li>Documented REST APIs via <strong>Swagger/OpenAPI</strong>, enabling faster consumer onboarding and reducing integration support overhead.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-dot" style="background: var(--accent-2); box-shadow: 0 0 0 2px rgba(129,140,248,0.3);"></div>
+    <div class="job-header">
+      <span class="job-title">Trainee Software Engineer</span>
+    </div>
+    <div class="job-meta">
+      <span class="company-badge">HSBC</span>
+      <span class="location-badge">Hyderabad, India</span>
+      <span class="date-badge">Aug 2023 – Feb 2024</span>
+    </div>
+    <ul class="bullets">
+      <li>Contributed to <strong>Java/Spring Boot</strong> backend services and built automation scripts for ML data preprocessing pipelines, accelerating model experimentation cycles.</li>
+      <li>Gained hands-on expertise in <strong>Docker</strong>, microservices architecture, RESTful API design, and GCP cloud-native development patterns from the ground up.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="section-label">
+    <h2>Technical Skills</h2>
+    <div class="line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-row">
+      <div class="skill-category">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">TypeScript</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">Microservices</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Spring Security</span>
+        <span class="skill-tag">JWT</span>
+        <span class="skill-tag">Hibernate</span>
+        <span class="skill-tag">JPA</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Micro-Frontend</span>
+        <span class="skill-tag">Module Federation</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">GCP</span>
+        <span class="skill-tag">GKE</span>
+        <span class="skill-tag">Pub/Sub</span>
+        <span class="skill-tag">App Engine</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">HashiCorp Vault</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Machine Learning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ML Integration</span>
+        <span class="skill-tag">CNN</span>
+        <span class="skill-tag">GRU</span>
+        <span class="skill-tag">Inference APIs</span>
+        <span class="skill-tag">Data Preprocessing</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Testing & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">JUnit 5</span>
+        <span class="skill-tag">Mockito</span>
+        <span class="skill-tag">Swagger</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-category">Architecture & Practices</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Event-Driven</span>
+        <span class="skill-tag">Distributed Systems</span>
+        <span class="skill-tag">System Design</span>
+        <span class="skill-tag">Agile/Scrum</span>
+        <span class="skill-tag">TDD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section">
+  <div class="section-label">
+    <h2>Key Projects</h2>
+    <div class="line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-name">⛓ WEB 3.0 Blockchain Card Game</div>
+      <div class="project-desc">Decentralized card game with smart wallet pairing (MetaMask), live smart contract interaction, and real-time game state on the Fuji (Avalanche) Test Network.</div>
+      <div class="project-stack">
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Solidity</span>
+        <span class="stack-tag">MetaMask</span>
+        <span class="stack-tag">Fuji Network</span>
+        <span class="stack-tag">HTML/CSS</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-name">🚗 RideEase — Ride Booking Platform</div>
+      <div class="project-desc">Production-grade ride-booking backend with role-based access control (RBAC) for rider/driver workflows, JWT authentication, and Spring Security authorization.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Spring Boot</span>
+        <span class="stack-tag">Spring Security</span>
+        <span class="stack-tag">JWT</span>
+        <span class="stack-tag">REST APIs</span>
+        <span class="stack-tag">MySQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM ROW: EDUCATION · CERTIFICATION · AWARDS on same page -->
+<section class="section">
+  <div class="section-label">
+    <h2>Education · Certification · Awards</h2>
+    <div class="line"></div>
+  </div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: stretch;">
+
+    <!-- Education -->
+    <div class="bottom-card">
+      <div class="bottom-card-header">🎓 Education</div>
+      <div class="bottom-card-title">B.Tech, Computer Science Engineering</div>
+      <div class="bottom-card-sub">GITAM University, Visakhapatnam</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-top:10px;">
+        <span class="bottom-card-date">2019 – 2023</span>
+        <span class="gpa-chip">CGPA 8.01</span>
+      </div>
+    </div>
+
+    <!-- Certification -->
+    <div class="bottom-card">
+      <div class="bottom-card-header">☁ Certification</div>
+      <div class="bottom-card-title">Google Professional Cloud Architect</div>
+      <div class="bottom-card-sub">Google Cloud</div>
+      <div style="margin-top:10px;">
+        <span class="cert-id-chip">ID: 3288cfbdbf4c</span>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div class="bottom-card">
+      <div class="bottom-card-header">🏆 Awards</div>
+      <div style="margin-bottom:10px;">
+        <div class="bottom-card-title" style="font-size:12.5px;">HSBC Hackathon Winner 2025</div>
+        <div class="bottom-card-sub">ML-based recommendation & automation solution</div>
+      </div>
+      <div>
+        <div class="bottom-card-title" style="font-size:12.5px;">Pat on the Back Award</div>
+        <div class="bottom-card-sub">High-impact automation & system reliability</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+</div>
+</body>
+</html>
